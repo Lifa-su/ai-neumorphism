@@ -213,6 +213,61 @@ function copyCSS(){
 
 update();
 </script>
+<!-- Pro Features -->
+<style>
+.pro-teaser{position:relative;margin:20px 0 0;padding:0;border-radius:12px;cursor:pointer;overflow:hidden;border:1px dashed rgba(124,92,252,0.3);transition:all .3s}
+.pro-teaser:hover{border-color:rgba(124,92,252,0.6);box-shadow:0 0 24px rgba(124,92,252,0.12)}
+.pro-teaser-content{padding:16px;filter:blur(3px);opacity:0.5;pointer-events:none;user-select:none}
+.pro-teaser-content .pm-title{font-size:.7rem;text-transform:uppercase;letter-spacing:1.2px;color:#7c5cfc;margin-bottom:10px;font-weight:600}
+.pro-teaser-content .pm-row{display:flex;gap:8px;margin-bottom:8px}
+.pro-teaser-content .pm-block{flex:1;height:28px;background:rgba(124,92,252,0.1);border-radius:6px}
+.pro-teaser-content .pm-line{height:10px;background:rgba(124,92,252,0.07);border-radius:4px;margin-bottom:6px}
+.pro-lock{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:rgba(10,10,26,0.35);z-index:2}
+.pro-lock .pl-icon{font-size:1.6rem;margin-bottom:4px}
+.pro-lock .pl-badge{font-size:.65rem;font-weight:800;color:#fff;background:linear-gradient(135deg,#7c5cfc,#a29bfe);padding:3px 12px;border-radius:20px;letter-spacing:1.5px}
+.pro-lock .pl-hint{font-size:.68rem;color:#8888aa;margin-top:6px}
+.pro-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:99999;align-items:center;justify-content:center}
+.pro-overlay.show{display:flex}
+.pro-card{background:linear-gradient(160deg,#1e1e38,#14142a);border:1px solid rgba(124,92,252,0.25);border-radius:20px;padding:36px 30px;max-width:440px;width:92%;text-align:center;box-shadow:0 24px 80px rgba(0,0,0,0.6);animation:pmIn .3s ease}
+@keyframes pmIn{from{opacity:0;transform:scale(.92) translateY(16px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.pro-card h2{font-size:1.45rem;margin-bottom:4px;background:linear-gradient(135deg,#7c5cfc,#a29bfe,#fd79a8);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.pro-card .pc-sub{color:#8888aa;font-size:.85rem;margin-bottom:16px}
+.pro-card .pc-price{font-size:2.5rem;font-weight:800;color:#7c5cfc;margin:8px 0 2px}
+.pro-card .pc-note{font-size:.76rem;color:#666;margin-bottom:20px}
+.pro-card ul{text-align:left;list-style:none;margin:0 0 24px;padding:0}
+.pro-card ul li{padding:9px 0;border-bottom:1px solid rgba(255,255,255,0.04);font-size:.87rem;color:#c0c0e0;display:flex;align-items:center;gap:10px}
+.pro-card ul li::before{content:'✓';color:#51cf66;font-weight:700;flex-shrink:0}
+.pro-card ul li:last-child{border-bottom:none}
+.pro-cta{display:block;width:100%;padding:14px;background:linear-gradient(135deg,#7c5cfc,#a29bfe);color:#fff;border:none;border-radius:12px;font-size:1.02rem;font-weight:700;cursor:pointer;transition:all .25s;text-decoration:none;text-align:center}
+.pro-cta:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(124,92,252,0.45)}
+.pro-skip{display:inline-block;margin-top:14px;padding:8px 20px;background:none;border:none;color:#555;cursor:pointer;font-size:.84rem;transition:color .2s}
+.pro-skip:hover{color:#ccc}
+</style>
+<div class="pro-overlay" id="proModal" onclick="if(event.target===this)this.classList.remove('show')">
+<div class="pro-card">
+<h2>🔓 Unlock Pro Features</h2>
+<p class="pc-sub">Complete neumorphism component library at your fingertips</p>
+<div class="pc-price">$9</div>
+<p class="pc-note">One-time payment · Lifetime access</p>
+<ul>
+<li>Component library — Buttons, Cards, Inputs, Switches</li>
+<li>Tailwind CSS class name generation</li>
+<li>Copy-paste ready component code</li>
+<li>Dark & light mode variants</li>
+<li>Priority support & future updates</li>
+</ul>
+<a href="https://feifeicch.gumroad.com/l/ai-neumorphism-pro" target="_blank" class="pro-cta">Upgrade to Pro — $9</a>
+<button class="pro-skip" onclick="document.getElementById('proModal').classList.remove('show')">Maybe later</button>
+</div>
+</div>
+<script>
+(function(){
+var t=document.createElement('div');t.className='pro-teaser';
+t.onclick=function(){document.getElementById('proModal').classList.add('show')};
+t.innerHTML='<div class="pro-lock"><div class="pl-icon">🔒</div><div class="pl-badge">PRO</div><div class="pl-hint">Click to unlock</div></div><div class="pro-teaser-content"><div class="pm-title">🧩 Component Library</div><div class="pm-row"><div class="pm-block" style="border-radius:10px"></div><div class="pm-block" style="border-radius:10px"></div></div><div class="pm-row"><div class="pm-block" style="height:20px;border-radius:20px"></div><div class="pm-block" style="height:20px;border-radius:20px"></div></div><div class="pm-line" style="width:85%"></div><div class="pm-row"><div class="pm-block" style="height:18px"></div><div class="pm-block" style="height:18px"></div><div class="pm-block" style="height:18px"></div></div><div class="pm-line" style="width:65%"></div></div>';
+var s=document.querySelector('.controls-panel');if(s)s.appendChild(t);
+})();
+</script>
 <script src="https://aliyun.lifa.su/monetize.js"></script>
 </body>
 </html>
